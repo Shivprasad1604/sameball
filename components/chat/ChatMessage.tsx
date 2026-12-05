@@ -6,6 +6,7 @@ import { avatarColor, formatChat, tiltFor } from "@/lib/chat/format";
 import type { RoomMessage } from "@/lib/store/room";
 import type { ReleasedEntry } from "@/lib/store/viewer";
 import { RefereeBadge } from "./RefereeBadge";
+import { findPlayer } from "@/lib/referee/verify";
 
 export const ChatMessage = memo(function ChatMessage({
   msg,
@@ -84,7 +85,11 @@ export const ChatMessage = memo(function ChatMessage({
             </button>
           )}
         </p>
-        {msg.annotation?.claim && <RefereeBadge claim={msg.annotation.claim} />}
+        {/* Only claims about a player in the stats file: match-situation remarks
+            ("48 needed off 30") are not the referee's business. */}
+        {msg.annotation?.claim && (findPlayer(msg.annotation.claim) || findPlayer(msg.text)) && (
+          <RefereeBadge claim={msg.annotation.claim} />
+        )}
       </div>
     </motion.div>
   );
