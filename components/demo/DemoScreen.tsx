@@ -217,9 +217,10 @@ function SpoilerBox() {
           </button>
         ))}
       </div>
-      <p className="text-xs text-muted">
-        Watch: the left phone shows it instantly. The right phone holds it until its screen reaches
-        that ball.
+      <p className="text-xs text-muted" role="status">
+        {onRiver > 0
+          ? "Watch: the left phone shows it instantly. The right phone holds it until its screen reaches that ball."
+          : "Tip: wait until a ball is on the river above. Nothing can be spoiled until then."}
       </p>
     </form>
   );
