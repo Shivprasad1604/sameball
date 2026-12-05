@@ -5,6 +5,7 @@ import { fanById } from "@/lib/data";
 import { avatarColor, formatChat, tiltFor } from "@/lib/chat/format";
 import type { RoomMessage } from "@/lib/store/room";
 import type { ReleasedEntry } from "@/lib/store/viewer";
+import { RefereeBadge } from "./RefereeBadge";
 
 export const ChatMessage = memo(function ChatMessage({
   msg,
@@ -83,6 +84,7 @@ export const ChatMessage = memo(function ChatMessage({
             </button>
           )}
         </p>
+        {msg.annotation?.claim && <RefereeBadge claim={msg.annotation.claim} />}
       </div>
     </motion.div>
   );

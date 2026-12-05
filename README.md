@@ -52,6 +52,11 @@ A message about ball b is shown to a fan only when their screen reaches b (P ≥
   - Two phones, same stream, same delay: a normal chat vs SAME BALL, with "Moments spoiled" counters.
   - A Director Panel: play/pause, speed, jump to LBW / ad break / final over, trigger an ad, a delay slider and reset.
   - An Ears On tab and an end-of-match summary.
+- **Banter Referee** 🧑‍⚖️
+  - When someone in the chat makes a stat claim ("Jadeja averages 40 against spin"), a badge shows **✅ TRUE / ❌ FALSE / ⚠️ MISLEADING / ❔ UNVERIFIABLE** with the real stat.
+  - The fast AI model judges the claim against the stats file.
+  - Its explanation must pass the fact guard, and if it disagrees with the rule-based arithmetic check, the arithmetic wins.
+  - The rule-based check is also the fallback.
 - **Debug Drawer** (press **D**)
   - Every AI call: model, speed, tokens, cache hits, fallback and the fact-guard result.
   - Timeline values and accuracy against the labelled chat.
@@ -60,10 +65,10 @@ A message about ball b is shown to a fan only when their screen reaches b (P ≥
 
 The live site runs on **Google Gemini**. **Anthropic Claude** is also supported.
 
-| Provider | Environment variable | Fast model (chat, recaps, spoken lines) | Smart model           |
-| -------- | -------------------- | --------------------------------------- | --------------------- |
-| Gemini   | `GEMINI_API_KEY`     | `gemini-flash-lite-latest`              | `gemini-flash-latest` |
-| Claude   | `ANTHROPIC_API_KEY`  | `claude-haiku-5-5`                      | `claude-sonnet-5-5`   |
+| Provider | Environment variable | Fast model (chat, recaps, spoken lines, referee) | Smart model           |
+| -------- | -------------------- | ------------------------------------------------ | --------------------- |
+| Gemini   | `GEMINI_API_KEY`     | `gemini-flash-lite-latest`                       | `gemini-flash-latest` |
+| Claude   | `ANTHROPIC_API_KEY`  | `claude-haiku-5-5`                               | `claude-sonnet-5-5`   |
 
 If both keys are set, Claude is used. Override the models with `AI_FAST_MODEL` and `AI_SMART_MODEL`.
 
@@ -93,7 +98,7 @@ These fallback numbers are in-sample: its word lists were written alongside this
 
 ## Tech stack
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Zustand · Zod · Motion · Gemini / Claude APIs · Web Speech API · Vitest (112 unit tests) · Playwright (end-to-end) · Vercel
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Zustand · Zod · Motion · Gemini / Claude APIs · Web Speech API · Vitest (115 unit tests) · Playwright (end-to-end) · Vercel
 
 ## Run locally
 
@@ -129,7 +134,6 @@ These were designed but cut from this build:
 - **Stadium Mode:**
   - DRS explainer cards, field-change notes and stoppage updates;
   - offline support and a data saver.
-- **Banter Referee:** fact-checks stat claims in the chat (TRUE / FALSE / MISLEADING / UNVERIFIABLE).
 - **Visual Pulse:** large captions and vibration patterns for deaf and hard-of-hearing fans.
 - **Pause-type ad cards, a manual "AD" button and a Settings page.** The timeline engine already supports pause-type ads.
 - **For production:**
