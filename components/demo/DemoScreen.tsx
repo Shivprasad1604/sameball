@@ -6,7 +6,9 @@
  *  - Right: SAME BALL: every message waits for this phone's own screen.
  * The Director Panel drives both.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { EffectsLayer } from "@/components/match/EffectsLayer";
 import { Button } from "@/components/ui/primitives";
 import { Gilli } from "@/components/mascot/Gilli";
 import { ScoreStrip } from "@/components/match/ScoreStrip";
@@ -22,11 +24,12 @@ import {
   resync,
   resetDemo,
   startAd,
+  sendAsFan,
 } from "@/lib/runtime/runtime";
 import { createViewerStore, mainViewer, type ViewerStore } from "@/lib/store/viewer";
 import { useSettings } from "@/lib/store/settings";
 import { useMatch } from "@/lib/store/match";
-import { adBreaks, ballById } from "@/lib/data";
+import { adBreaks, ballById, balls } from "@/lib/data";
 
 const naive = createViewerStore("naive", true, 40);
 const LEAD = 8;
@@ -44,23 +47,30 @@ function Phone({
   store: ViewerStore;
   children: React.ReactNode;
 }) {
+  const reduced = useReducedMotion();
   const spoiled = useViewer((s) => s.stats.spoiled, store);
+  const slam = useSpoilSlam(spoiled);
   return (
     <section
       aria-label={title}
-      className="flex h-[78dvh] min-h-[560px] flex-col overflow-hidden rounded-[2rem] border-4 border-black bg-surface shadow-[6px_6px_0_#000]"
+      className={`relative flex h-[78dvh] min-h-[560px] flex-col overflow-hidden rounded-[2rem] border-4 border-black bg-surface shadow-[6px_6px_0_#000] ${slam ? "phone-shake" : ""}`}
     >
+      <SpoilSlam show={slam} />
       <div
         className={`border-b-2 border-black px-3 py-2 ${tone === "pink" ? "bg-pink" : "bg-lime"} text-ink`}
       >
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-lg leading-tight font-extrabold">{title}</h2>
-          <span
+          <motion.span
+            key={spoiled}
+            initial={spoiled && !reduced ? { scale: 1.6, rotate: -8 } : false}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 500, damping: 12 }}
             className="rounded-lg border-2 border-black bg-white px-2 py-0.5 font-mono text-sm font-bold"
             data-testid={`spoiled-${store.getState().id}`}
           >
             Moments spoiled: {spoiled}
-          </span>
+          </motion.span>
         </div>
         <p className="text-xs font-semibold">{sub}</p>
       </div>
@@ -69,6 +79,149 @@ function Phone({
       </div>
       {children}
     </section>
+  );
+}
+
+// ---------------------------------------------------------------- spoiled slam
+/** True for ~1.4s each time this phone's spoiled count goes up. */
+function useSpoilSlam(spoiled: number) {
+  const [on, setOn] = useState(false);
+  const prev = useRef(spoiled);
+  useEffect(() => {
+    if (spoiled > prev.current) {
+      setOn(true);
+      const id = setTimeout(() => setOn(false), 1400);
+      prev.current = spoiled;
+      return () => clearTimeout(id);
+    }
+    prev.current = spoiled;
+  }, [spoiled]);
+  return on;
+}
+
+function SpoilSlam({ show }: { show: boolean }) {
+  const reduced = useReducedMotion();
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 flex justify-center bg-[#ff5d5d]/35 pt-44"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <motion.span
+            className="rounded-2xl border-4 border-black bg-[#ff5d5d] px-5 py-2 font-display text-5xl font-extrabold text-ink shadow-[6px_6px_0_#000]"
+            initial={reduced ? false : { scale: 3, rotate: -25, opacity: 0 }}
+            animate={{ scale: 1, rotate: -8, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 600, damping: 14 }}
+          >
+            SPOILED! 😱
+          </motion.span>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+// ---------------------------------------------------------------- delay river
+/**
+ * The core idea in one strip: every ball bowled at the ground travels along
+ * the stream delay to "your screen". Balls still on the river are exactly the
+ * moments a real-time chat would spoil.
+ */
+function DelayRiver() {
+  const T = useMatch((s) => s.T);
+  const delay = useSettings((s) => s.baseDelay);
+  const reduced = useReducedMotion();
+  const inTransit = delay > 0 ? balls.filter((b) => b.t <= T && b.t > T - delay) : [];
+  const big = (b: (typeof balls)[number]) =>
+    b.tags.includes("wicket") ? "bg-[#ff5d5d]" : b.runs >= 4 ? "bg-yellow" : "bg-white";
+  return (
+    <div aria-label={`Delay: ${delay} seconds between the ground and your screen`} role="img">
+      <div className="flex items-center justify-between text-xs font-bold">
+        <span>🏟️ Ground (live)</span>
+        <span className="text-muted">
+          {inTransit.length} ball{inTransit.length === 1 ? "" : "s"} on the way · {delay}s delay
+        </span>
+        <span>📺 Your screen</span>
+      </div>
+      <div className="relative mt-1 h-7 overflow-hidden rounded-full border-2 border-black bg-surface-2">
+        <div className={`absolute inset-0 opacity-40 ${reduced ? "" : "river-flow"}`} />
+        {inTransit.map((b) => (
+          <span
+            key={b.id}
+            className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-black px-1.5 font-mono text-[10px] font-bold text-ink ${big(b)}`}
+            style={{
+              left: `${Math.min(96, Math.max(4, ((T - b.t) / delay) * 100))}%`,
+              transition: reduced ? undefined : "left 0.3s linear",
+            }}
+            title={b.commentary}
+          >
+            {b.tags.includes("wicket") ? "W" : b.id}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- be the spoiler
+const SPOILER_PRESETS = ["KOHLI OUT 😭", "SIXXX!! 🚀", "INDIA WON!! 🏆", "great over"];
+
+function SpoilerBox() {
+  const [text, setText] = useState("");
+  const T = useMatch((s) => s.T);
+  const delay = useSettings((s) => s.baseDelay);
+  const onRiver = balls.filter((b) => b.t <= T && b.t > T - delay).length;
+  const send = (t: string) => {
+    sendAsFan("priya", t);
+    setText("");
+  };
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        send(text);
+      }}
+      className="flex flex-col gap-2 rounded-xl border-2 border-dashed border-pink p-2"
+      aria-label="Be the spoiler"
+    >
+      <p className="text-sm font-semibold">
+        🎤 Be the spoiler: type as <span className="text-pink">Priya @ Wankhede</span>, who sees
+        every ball live (0s delay).
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          maxLength={200}
+          placeholder="e.g. KOHLI OUT 😭"
+          aria-label="Message from Priya at the ground"
+          className="min-h-10 min-w-48 flex-1 rounded-xl border-2 border-black bg-surface-2 px-3"
+        />
+        <Button size="sm" tone="pink" type="submit" disabled={!text.trim()}>
+          Send as Priya 🏟️
+        </Button>
+      </div>
+      <div className="flex flex-wrap gap-1.5" aria-label="Quick messages">
+        {SPOILER_PRESETS.map((p) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => send(p)}
+            className="min-h-9 rounded-full border-2 border-black bg-surface-2 px-3 text-sm font-semibold hover:bg-pink hover:text-ink"
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+      <p className="text-xs text-muted">
+        Watch: the left phone shows it instantly. The right phone holds it until its screen reaches
+        that ball.
+      </p>
+    </form>
   );
 }
 
@@ -136,6 +289,8 @@ function DirectorPanel() {
           aria-label="Stream delay in seconds"
         />
       </label>
+      <DelayRiver />
+      <SpoilerBox />
     </section>
   );
 }
@@ -276,6 +431,7 @@ export function DemoScreen() {
       <BroadcastPanel controls={false} />
       <VaultSheet open={vaultOpen} onClose={() => setVaultOpen(false)} />
       <RecapCard />
+      <EffectsLayer showEndCard={false} />
       {won && !summaryDismissed && <SummaryCard onClose={() => setSummaryDismissed(true)} />}
     </main>
   );

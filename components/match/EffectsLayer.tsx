@@ -28,7 +28,8 @@ async function confetti(big: boolean) {
   });
 }
 
-export function EffectsLayer() {
+/** `showEndCard={false}` where the page has its own end summary (the demo). */
+export function EffectsLayer({ showEndCard = true }: { showEndCard?: boolean } = {}) {
   const reduced = useReducedMotion();
   const fire = useFx((s) => s.fire);
   const push = useToasts((s) => s.push);
@@ -45,7 +46,7 @@ export function EffectsLayer() {
       if (b.tags.includes("result")) {
         fire("win");
         if (!calm) void confetti(true);
-        setEndCard(true);
+        if (showEndCard) setEndCard(true);
         if (alertsOn)
           push({ text: "🏆 INDIA WIN! Off the last ball!", tone: "lime", urgent: true }, 6000);
         return;
@@ -75,7 +76,7 @@ export function EffectsLayer() {
       if (b.tags.includes("milestone") && alertsOn)
         push({ text: `🙌 FIFTY for ${shortName(b.striker)}!`, tone: "lime" });
     },
-    [fire, push, reduced],
+    [showEndCard, fire, push, reduced],
   );
   useViewerEvents(onEvent);
 

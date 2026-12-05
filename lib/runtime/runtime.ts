@@ -415,6 +415,27 @@ export function sendOwn(text: string, key: string, opts: { pending?: boolean } =
   log("chat", `you: ${text.slice(0, 40)}`);
 }
 
+/**
+ * Demo: post a message as one of the room's fans (e.g. Priya at the ground,
+ * delay 0). It goes through the same annotator and release rules as any chat.
+ */
+export function sendAsFan(fanId: string, text: string) {
+  const fan = fanById.get(fanId);
+  if (!fan || !text.trim()) return;
+  const msg: RoomMessage = {
+    id: `live-${fanId}-${Date.now().toString(36)}`,
+    authorId: fanId,
+    text: text.trim().slice(0, 200),
+    writtenAt: useMatch.getState().T,
+    authorDelay: fan.delay,
+    annotation: null,
+    atGround: fan.mode === "stadium",
+  };
+  useRoom.getState().add([msg]);
+  annotator.enqueue([msg], performance.now());
+  log("chat", `${fan.name} (director): ${msg.text.slice(0, 40)}`);
+}
+
 /** Share of the room that is further behind than this viewer (for the composer hint). */
 export function shareOfRoomBehind(delay: number): number {
   const fans = [...fanById.values()];
