@@ -48,4 +48,39 @@ Choices made where the brief was ambiguous. The rule for every call: **protect t
 - **Pre-generated anchors.** `npm run pregen` writes `data/generated/anchors.json`. If at least 90% of messages were answered by the model it is marked `"generatedBy": "ai"` and the app plays the scripted chat from it. With no key it writes the fallback and marks `"generatedBy": "fallback"`; the app then anchors bot messages live (if the server has a key) or in the browser.
 - **The fallback scores very well on the scripted chat (96.9% spoiler recall), but that is in-sample:** its lexicon was written alongside this chat. Expect lower recall on unseen chat; the hot window and the safety net cover the gap.
 - **The fact guard's name check is heuristic.** It flags capitalised words that are neither known names nor common cricket words, plus a list of famous cricketers not in the demo squads. Hindi number words are understood from 0 to 20 and the tens up to 90; other Hindi numbers are not read (a miss, never a false alarm).
-- **The Debug Drawer opens with D or from Settings** (phones have no keyboard).
+- **The Debug Drawer opens with the D key.** The Settings page that would have opened it on phones was cut (see Scope).
+
+## Scope cut (budget)
+
+The build was cut back partway through to fit the budget. What we kept and what we dropped:
+
+- **Kept, in a smaller form:**
+  - Ad Gap Recap handles replace-type ads only, from the scripted ad break or the Director's "Trigger ad" button. Pause-type ads still work in the engine, but the screen shows no card for them.
+  - Ears On has English and Hindi, with no speed or detail controls.
+- **Added back later:** Banter Referee, Stadium Mode (DRS explainer, look-here nudges, stoppage cards) and haptics.
+- **Still out:** replay diagrams, SSE and offline mode, the data saver, Visual Pulse, the Settings page, the manual AD button and other languages. All are listed in the README roadmap.
+- **The onboarding screen** no longer offers Stadium or Visual Pulse. Stadium Mode is reached through the header's mode pill, which cycles Screen → Stadium → Ears On.
+
+## Providers
+
+- **Gemini is supported alongside Claude,** because the user had a Gemini key. If both keys are set, Claude is used.
+- **Gemini is called over REST,** with no extra dependency. It is asked for JSON and shown the Zod schema as JSON Schema; Zod in `callStructured` stays the real check. Invalid JSON gets one retry; network errors, 429s and timeouts fall back immediately, the same as with Claude.
+- **Gemini gets 8 s / 12 s timeouts** instead of Claude's 4 s / 8 s, because its flash models may think before answering.
+- **Every feature on the live site runs on the fast model** (`gemini-flash-lite-latest`). The smart model (`gemini-flash-latest`) took more than 12 s for the referee, so the fallback always answered.
+- **Live accuracy is measured through the deployed API** (`EVAL_URL=… npm run eval:ai`), so no key has to leave Vercel. Results include the safety net, as fans get them: 94.7% precision and 98.4% recall, with 205 of 239 messages answered by the model.
+
+## Banter Referee
+
+- **Arithmetic wins.** The model judges each claim, but when the rule-based check is certain (TRUE / FALSE / MISLEADING) and the model disagrees, the rule-based verdict is shown. The model adds value on claims the rules can't settle, such as comparing two stats ("averages more against pace than spin").
+- **The explanation goes through the fact guard.** Its numbers must come from the stats file or the claim, and every name must be a known name.
+- **Only claims about players in the stats file get a badge.** Match-situation remarks such as "48 needed off 30" were flagged as claims by the model and produced useless UNVERIFIABLE badges.
+- **Small counts must match exactly; rates and averages get 2.5% slack.** "Death-over" and "last over" are removed before looking for comparison words, because "over" there doesn't mean "more than".
+- **Verdicts are cached per claim,** in the browser and on the server, so both demo phones share one call.
+
+## Stadium Mode and haptics
+
+- **Only the DRS explanation line comes from AI.** The verdict and the evidence steps come straight from `review.evidence`. The AI line must pass the fact guard and must not contradict the verdict (a line saying "not out" on an OUT decision is rejected).
+- **Nudges and stoppage cards use the text in the match data,** with no AI. The data already reads well, and this saves calls.
+- **A review is "pending" from its stoppage until the stoppage ends,** and then "decided"; the decided card stays pinned for 90 match seconds. Stoppages with no known duration show for 60 seconds, without a countdown.
+- **Demo jump buttons on `/stadium`,** because the match is long and Stadium moments are spread out.
+- **Haptics fire on viewer ball events,** so a wicket never vibrates before the fan's screen shows it. Only the strongest pattern for each ball is used, and dots are silent. They are skipped silently where `navigator.vibrate` doesn't exist (iOS Safari, most desktops), and the legend says so.
