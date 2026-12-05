@@ -2,6 +2,8 @@
 
 **Your screen is 40 seconds behind. Your group chat isn't.**
 
+**Live demo:** https://sameball-eta.vercel.app/demo · Demo script: [PITCH.md](PITCH.md)
+
 A spoiler-safe second screen for live cricket. Every reaction in the room waits until _your_ screen shows the ball it is about, and you get a catch-up when an ad eats part of the match.
 
 > Concept prototype. The match, players' stats, fans and chat are **simulated demo data**. Every match screen says so. No affiliation with any league, broadcaster or fantasy platform.
