@@ -1,91 +1,142 @@
-# SAME BALL
+# SAME BALL 🏏
 
 **Your screen is 40 seconds behind. Your group chat isn't.**
 
-**Live demo:** https://sameball-eta.vercel.app/demo · Demo script: [PITCH.md](PITCH.md)
+A spoiler-safe second screen for live cricket. Every reaction in the room waits until _your_ screen shows the ball it's about, and when an ad hides part of the match you get a short catch-up.
 
-A spoiler-safe second screen for live cricket. Every reaction in the room waits until _your_ screen shows the ball it is about, and you get a catch-up when an ad eats part of the match.
+- **Live app:** https://sameball-eta.vercel.app
+- **Two-phone demo:** https://sameball-eta.vercel.app/demo
+- **Demo script and submission text:** [PITCH.md](PITCH.md)
 
-> Concept prototype. The match, players' stats, fans and chat are **simulated demo data**. Every match screen says so. No affiliation with any league, broadcaster or fantasy platform.
+> **Concept prototype.** The match, player stats, fans and chat are **simulated demo data**, and every match screen says so. Not affiliated with any league, broadcaster or fantasy platform.
+
+---
 
 ## The problem
 
-Live cricket streams run anywhere from a few seconds to over a minute behind the ground, and the delay is different for every fan: TV, cable, streaming app or the stadium itself. A shared chat runs on real time, so the fan furthest behind reads "OUTTTT 😭" before the wicket reaches their screen. Ad breaks make it worse, because a streaming ad can replace live balls outright.
+Live cricket streams run from a few seconds to over a minute behind the ground, and the delay is different for every fan: TV, cable, a streaming app or the stadium. Group chat runs on real time, so the fan who is furthest behind reads "OUTTTT 😭" before the wicket reaches their screen. Ad breaks make it worse, because a streaming ad can replace live balls entirely.
 
 ## The idea: one timeline per fan
 
 ```
-ground time T  ──●────────●─────────●──────────▶   (the real match)
-                 16.3      17.4      18.1
-fan delay d          ╲ 40s
-fan playhead P = T − d ●────────●─────────●───▶   (what this fan's screen shows)
+ground time T          ──●────────●─────────●──────────▶  the real match
+                         16.3     17.4      18.1
+fan delay d = 40s
+fan screen P = T − d        ──●────────●─────────●─────▶  what this fan sees
 
-message written at T about ball b  →  shown to this fan when P ≥ b.t
+A message about ball b is shown to a fan only when their screen reaches b (P ≥ b.t).
 ```
 
-- AI **anchors** each chat message to the ball it reacts to, and says whether it would spoil that ball.
-- The timeline engine (`lib/timeline/`, pure and unit-tested) releases each message per fan at that fan's playhead. Until then it sits in the **vault**, which shows only a count, never the content.
-- **Safety nets:** messages still being classified are held; if the AI is unsure, the message is held; anything written in the 25 s after a wicket, six, four, drop, review or the result waits for that ball anyway.
+1. **AI reads each chat message** and finds the ball it reacts to, and whether it would spoil that ball.
+2. **The timeline engine** releases the message to each fan at that fan's own moment of the match. Until then it waits in the **vault**, which shows only a count, never the text.
+3. **Safety nets:**
+   - a message still being checked is held;
+   - if the AI is unsure, the message is held;
+   - anything written in the 25 seconds after a wicket, six, four, dropped catch, review or the result waits for that ball anyway.
 
-## Features in this build
+## Features
 
-| Feature                 | What it does                                                                                                                                                                                                                                              |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Sync Chat** (`/room`) | Delay sync with a tap test, chat released at your playhead, unlock shimmer and ball chip, score alerts at your moment, composer hint when you'd spoil the room.                                                                                           |
-| **Ad Gap Recap**        | When a replace-type ad hides balls, a card lists what you missed (wickets first), the score at your playhead and one reaction from the room. Never anything past your playhead.                                                                           |
-| **Ears On** (`/ears`)   | Spoken ball by ball (Web Speech API) in English or Hindi. Start listening, Repeat last ball, Score now. Captions in an `aria-live` region, plus a captions-only option for screen-reader users. Speaks only when a ball reaches your playhead.            |
-| **Demo** (`/demo`)      | Two phones, same stream, same delay: a normal chat vs SAME BALL, with "Moments spoiled" counters, a Director Panel (play/pause, speed, jump to LBW / ad break / final over, trigger ad, delay slider, reset), an Ears On tab and an end-of-match summary. |
-| **Debug Drawer**        | Press **D**: AI call log (model, latency, tokens, cache, fallback, fact-guard result), your timeline values, accuracy against the labelled chat, event log.                                                                                               |
+- **Sync Chat** (`/room`)
+  - A tap test measures your stream delay.
+  - Chat, score alerts and reactions arrive at your moment of the match.
+  - The chat box warns you before you post something that would spoil it for others.
+- **Ad Gap Recap**
+  - When an ad replaces live balls, a card shows what you missed (wickets first), the score at your moment and one reaction from the room.
+  - It never shows anything past your screen.
+- **Ears On** (`/ears`)
+  - Ball-by-ball commentary spoken in **English or Hindi** (Web Speech API).
+  - Buttons for Start listening, Repeat last ball and Score now.
+  - Screen-reader-friendly captions.
+  - It never speaks ahead of your screen.
+- **Demo** (`/demo`)
+  - Two phones, same stream, same delay: a normal chat vs SAME BALL, with "Moments spoiled" counters.
+  - A Director Panel: play/pause, speed, jump to LBW / ad break / final over, trigger an ad, a delay slider and reset.
+  - An Ears On tab and an end-of-match summary.
+- **Debug Drawer** (press **D**)
+  - Every AI call: model, speed, tokens, cache hits, fallback and the fact-guard result.
+  - Timeline values and accuracy against the labelled chat.
 
 ## AI
 
-- **Providers:** Claude (`ANTHROPIC_API_KEY`: `claude-haiku-5-5` fast, `claude-sonnet-5-5` smart) or Gemini (`GEMINI_API_KEY`: `gemini-flash-lite-latest` fast, `gemini-flash-latest` smart). If both keys are set, Claude is used. Override models with `AI_FAST_MODEL` / `AI_SMART_MODEL`.
-- Every call uses structured JSON validated with Zod, one retry on invalid JSON, a 4 s / 8 s timeout, an inputs-hash cache and a per-IP rate limit. The API key stays on the server (`/api/anchor`, `/api/recap`).
-- **Never faked:** with no key, or on any failure, a **labelled rule-based fallback** answers (English, Hinglish, Devanagari and emoji lexicon; templates for recaps and spoken lines). The header shows _AI: live_ or _AI: fallback mode_.
-- **Pre-generated:** `npm run pregen` writes the scripted chat's anchors, the scripted ad recap and every Ears On line to `data/generated/`, so the demo plays offline.
+The live site runs on **Google Gemini**. **Anthropic Claude** is also supported.
+
+| Provider | Environment variable | Fast model (chat, recaps, spoken lines) | Smart model           |
+| -------- | -------------------- | --------------------------------------- | --------------------- |
+| Gemini   | `GEMINI_API_KEY`     | `gemini-flash-lite-latest`              | `gemini-flash-latest` |
+| Claude   | `ANTHROPIC_API_KEY`  | `claude-haiku-5-5`                      | `claude-sonnet-5-5`   |
+
+If both keys are set, Claude is used. Override the models with `AI_FAST_MODEL` and `AI_SMART_MODEL`.
+
+- **Structured output:** every reply is JSON, checked with Zod. Invalid JSON gets one retry.
+- **Fast or nothing:** if the AI is slow (over 4–12 s, depending on the provider and task), rate-limited or down, the app uses its rule-based fallback straight away, so the chat never stalls.
+- **Key stays on the server:** the browser only calls `/api/anchor` and `/api/recap`. Each IP address is rate-limited.
+- **Never faked:** with no key the app runs a **clearly labelled rule-based fallback** (English, Hinglish, Hindi and emoji word lists, plus templates). The header shows _AI: live_ or _AI: fallback mode_.
+- **Cached:** identical requests are answered from a cache.
 
 ### Fact guard (`lib/ai/guard.ts`)
 
-Every AI sentence shown to a fan is checked before use:
+Every sentence the AI writes for a fan is checked before it is shown:
 
-- every number must exist in the input data (digits, spoken English, Hindi words and Devanagari digits are all read);
-- every person named must be in the squads or the fan list;
-- every ball id must be in the input, and nothing may be past the fan's playhead.
+- every **number** must appear in the match data (digits, English words, Hindi words and Devanagari digits are all checked);
+- every **person** named must be in the squads or the room;
+- every **ball** mentioned must exist, and none may be past the fan's screen.
 
-On failure the template is used instead. The unit tests feed it deliberately wrong AI output.
+If a check fails, a safe template is shown instead. The unit tests deliberately feed it wrong AI output.
 
-### Accuracy (`npm run eval:ai`, 239 hand-labelled scripted messages)
+### Accuracy (`npm run eval:ai`, 239 hand-labelled chat messages)
 
-| Classifier          | Spoiler precision                | Spoiler recall | Anchor accuracy |
-| ------------------- | -------------------------------- | -------------- | --------------- |
-| Rule-based fallback | 100.0%                           | 96.9%          | 97.7%           |
-| Live model          | run `npm run eval:ai` with a key |                |                 |
+| Classifier          | Spoiler precision | Spoiler recall | Anchor accuracy |
+| ------------------- | ----------------- | -------------- | --------------- |
+| Rule-based fallback | 100.0%            | 96.9%          | 97.7%           |
 
-The fallback's numbers are in-sample (its lexicon was written alongside this chat), so expect lower recall on new chat. The hot window and the "unsure means hold" rule cover the gap.
+These fallback numbers are in-sample: its word lists were written alongside this chat, so expect lower recall on new chat. The "unsure means hold" rule and the 25-second hold after big moments cover the gap. To score the live model too, run `npm run eval:ai` with a key set.
+
+## Tech stack
+
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Zustand · Zod · Motion · Gemini / Claude APIs · Web Speech API · Vitest (112 unit tests) · Playwright (end-to-end) · Vercel
 
 ## Run locally
 
 ```bash
+git clone https://github.com/Shivprasad1604/sameball.git
+cd sameball
 npm install
-cp .env.example .env.local   # optional: add ANTHROPIC_API_KEY or GEMINI_API_KEY for live AI
-npm run pregen               # optional with a key: AI anchors, recaps, spoken lines
-npm run dev                  # http://localhost:3000  (try /demo)
+cp .env.example .env.local   # optional: add GEMINI_API_KEY or ANTHROPIC_API_KEY
+npm run dev                  # open http://localhost:3000/demo
 ```
 
-Checks: `npm run typecheck`, `npm run lint`, `npm test` (Vitest), `npm run test:e2e` (Playwright; set `BASE_URL` to test a deployment).
+| Command                              | What it does                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `npm test`                           | Unit tests (Vitest)                                                                                     |
+| `npm run test:e2e`                   | End-to-end demo test (Playwright). Set `BASE_URL` to test a deployed site.                              |
+| `npm run typecheck` / `npm run lint` | Type and lint checks                                                                                    |
+| `npm run pregen`                     | Pre-writes the AI chat labels, recap and spoken lines into `data/generated/`, so the demo works offline |
+| `npm run eval:ai`                    | Prints the accuracy table above                                                                         |
 
-**Windows note:** run the tests from a PowerShell prompt, or `cd` into the project with a lowercase `c:` drive path. Git Bash reports the drive as `C:`, and Vitest then loads twice and every test fails.
+**Windows:** run the tests from PowerShell. In Git Bash, Vitest can load twice because of how the drive letter is written, and then every test fails.
 
-## Deploy (Vercel)
+## Deploy on Vercel
 
-Import the repo in Vercel (framework: Next.js, no settings needed). It runs in fallback mode as is. For live AI, add `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` (and optionally `AI_FAST_MODEL` / `AI_SMART_MODEL`) in Project → Settings → Environment Variables and redeploy.
+1. Import the repo in Vercel. It detects Next.js; no other settings are needed.
+2. Optional: add `GEMINI_API_KEY` (or `ANTHROPIC_API_KEY`) under **Settings → Environment Variables**, then redeploy.
 
-## Roadmap (cut from this build, designed in the spec)
+Without a key the site works in fallback mode.
 
-- **Stadium Mode:** DRS explainer cards, field-change nudges, stoppage notes, live updates over SSE with backoff and an offline outbox, data saver.
-- **Banter Referee:** fact-checks stat claims in chat against the stats file (TRUE / FALSE / MISLEADING / UNVERIFIABLE).
-- **Visual Pulse:** big captions and haptic patterns for deaf and hard-of-hearing fans.
-- **Pause-type ad cards** in the UI (the engine already supports them), a manual "AD" button, and a Settings page.
-- **In production:** a real ball-by-ball feed, audio-fingerprint auto-sync, SCTE-35 ad markers, Redis pub/sub and rate limits, moderation at scale, human-reviewed audio-description templates.
+## Roadmap
 
-See `DECISIONS.md` for every judgement call.
+These were designed but cut from this build:
+
+- **Stadium Mode:**
+  - DRS explainer cards, field-change notes and stoppage updates;
+  - offline support and a data saver.
+- **Banter Referee:** fact-checks stat claims in the chat (TRUE / FALSE / MISLEADING / UNVERIFIABLE).
+- **Visual Pulse:** large captions and vibration patterns for deaf and hard-of-hearing fans.
+- **Pause-type ad cards, a manual "AD" button and a Settings page.** The timeline engine already supports pause-type ads.
+- **For production:**
+  - a real ball-by-ball data feed;
+  - automatic delay detection from the stream's audio;
+  - broadcast ad markers (SCTE-35);
+  - Redis for scale;
+  - moderation at scale.
+
+Design decisions are recorded in [DECISIONS.md](DECISIONS.md).
