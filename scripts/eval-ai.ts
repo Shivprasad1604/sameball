@@ -71,6 +71,39 @@ async function main() {
     usage = `Live: ${aiShare}/${inputs.length} answered by the model, ${calls} calls, avg ${Math.round(latency / Math.max(1, calls))} ms/batch, ${tokensIn} in / ${tokensOut} out tokens.`;
   }
 
+  // EVAL_URL=https://… scores a deployed site through its /api/anchor (the key
+  // stays on the server). Its answers include the safety net, as fans get them.
+  const url = process.env.EVAL_URL?.replace(/\/$/, "");
+  if (url) {
+    const got: Record<string, Annotation> = {};
+    let model = "";
+    let calls = 0;
+    let latency = 0;
+    for (let i = 0; i < inputs.length; i += 10) {
+      const res = await fetch(`${url}/api/anchor`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ messages: inputs.slice(i, i + 10) }),
+      });
+      const body = (await res.json()) as {
+        results: Record<string, Annotation>;
+        calls: { model: string; latencyMs: number; fallback: boolean }[];
+      };
+      Object.assign(got, body.results);
+      for (const c of body.calls) {
+        if (c.model !== "cache" && c.model !== "fallback") model = c.model;
+        calls++;
+        latency += c.latencyMs;
+      }
+      process.stdout.write(".");
+      await new Promise((r) => setTimeout(r, 1500)); // stay inside the demo rate limit
+    }
+    console.log();
+    const aiShare = Object.values(got).filter((a) => a.source === "ai").length;
+    rows.push([`Live (${model || "?"}) + net`, evaluate(labels, toPreds(got))]);
+    usage = `Deployed API: ${aiShare}/${inputs.length} answered by the model, ${calls} calls, avg ${Math.round(latency / Math.max(1, calls))} ms/batch.`;
+  }
+
   const header = [
     `Anchoring eval over ${labels.length} labelled scripted messages`,
     "",

@@ -90,11 +90,16 @@ If a check fails, a safe template is shown instead. The unit tests deliberately 
 
 ### Accuracy (`npm run eval:ai`, 239 hand-labelled chat messages)
 
-| Classifier          | Spoiler precision | Spoiler recall | Anchor accuracy |
-| ------------------- | ----------------- | -------------- | --------------- |
-| Rule-based fallback | 100.0%            | 96.9%          | 97.7%           |
+| Classifier                                                                          | Spoiler precision | Spoiler recall | Anchor accuracy |
+| ----------------------------------------------------------------------------------- | ----------------- | -------------- | --------------- |
+| Rule-based fallback                                                                 | 100.0%            | 96.9%          | 97.7%           |
+| Live Gemini (gemini-flash-lite-latest) + safety nets, measured on the deployed site | 94.7%             | **98.4%**      | 96.6%           |
 
-These fallback numbers are in-sample: its word lists were written alongside this chat, so expect lower recall on new chat. The "unsure means hold" rule and the 25-second hold after big moments cover the gap. To score the live model too, run `npm run eval:ai` with a key set.
+**Live Gemini catches more spoilers** (98.4% recall vs 96.9%). Its lower precision means it holds a few harmless messages a little longer, which is the safe way to be wrong. The model answered 205 of the 239 messages; the rest fell back to the rules (timeouts or the free-tier rate limit).
+
+The fallback's numbers are in-sample: its word lists were written alongside this chat, so expect lower recall on new chat. The "unsure means hold" rule and the 25-second hold after big moments cover the gap.
+
+To re-run: `npm run eval:ai` with a key in `.env.local`, or `EVAL_URL=https://your-site npm run eval:ai` to score a deployed site without a local key.
 
 ## Tech stack
 

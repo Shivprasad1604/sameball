@@ -1,6 +1,6 @@
 {
- "createdAt": "2026-12-04T21:00:21.151Z",
- "usage": "",
+ "createdAt": "2026-12-05T07:19:22.458Z",
+ "usage": "Deployed API: 205/239 answered by the model, 36 calls, avg 1105 ms/batch.",
  "rows": [
   {
    "name": "Fallback (rule-based)",
@@ -16,6 +16,20 @@
     "m114",
     "m149",
     "m192"
+   ]
+  },
+  {
+   "name": "Live (gemini-flash-lite-latest) + net",
+   "n": 239,
+   "spoilerPrecision": 0.9473684210526315,
+   "spoilerRecall": 0.984375,
+   "anchorAccuracy": 0.9659090909090909,
+   "claimDetectionRate": 0.8888888888888888,
+   "claimFalsePositives": 0,
+   "toxicRecall": 1,
+   "missedSpoilers": [
+    "m116",
+    "m149"
    ]
   }
  ]
