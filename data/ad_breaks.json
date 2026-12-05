@@ -1,0 +1,27 @@
+{
+  "note": "startT is in content time (the fan's playhead P), so a break covers the same balls whatever the fan's delay.",
+  "profiles": {
+    "tv": [],
+    "stadium": [],
+    "ears": [],
+    "cable": [
+      {
+        "startT": 404,
+        "durationSec": 20,
+        "kind": "replace"
+      }
+    ],
+    "streaming": [
+      {
+        "startT": 401,
+        "durationSec": 30,
+        "kind": "pause"
+      },
+      {
+        "startT": 595,
+        "durationSec": 75,
+        "kind": "replace"
+      }
+    ]
+  }
+}

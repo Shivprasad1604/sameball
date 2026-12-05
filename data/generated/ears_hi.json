@@ -1,0 +1,132 @@
+{
+ "generatedBy": "fallback",
+ "model": null,
+ "createdAt": "2026-12-05T05:42:19.333Z",
+ "language": "hi",
+ "lines": {
+  "15.1": {
+   "line": "Zampa से Kohli. गुड लेंथ मिडल पर. 1 रन. भारत 140 पर 4.",
+   "priority": "normal"
+  },
+  "15.2": {
+   "line": "Zampa से Pandya. गुड लेंथ ऑफ स्टंप पर. कोई रन नहीं. भारत 140 पर 4.",
+   "priority": "normal"
+  },
+  "15.3": {
+   "line": "Zampa से Pandya. छोटी गेंद ऑफ स्टंप पर. 1 रन. भारत 141 पर 4.",
+   "priority": "normal"
+  },
+  "15.4": {
+   "line": "Zampa से Kohli. फुल गेंद मिडल पर. कोई रन नहीं. भारत 141 पर 4.",
+   "priority": "normal"
+  },
+  "15.5": {
+   "line": "Zampa से Kohli. फुल गेंद ऑफ स्टंप पर. 2 रन. भारत 143 पर 4.",
+   "priority": "normal"
+  },
+  "15.6": {
+   "line": "Zampa से Kohli. गुड लेंथ मिडल पर. 1 रन. भारत 144 पर 4.",
+   "priority": "normal"
+  },
+  "16.1": {
+   "line": "Starc से Kohli. फुल गेंद ऑफ स्टंप पर. चौका! भारत 148 पर 4.",
+   "priority": "normal"
+  },
+  "16.2": {
+   "line": "Starc से Kohli. गुड लेंथ ऑफ स्टंप पर. कोई रन नहीं. भारत 148 पर 4.",
+   "priority": "normal"
+  },
+  "16.3": {
+   "line": "Starc से Kohli. फुल गेंद मिडल पर. पैड पर लगी. आउट, एल बी डब्ल्यू! Kohli आउट. रिव्यू: फैसला बरकरार. भारत 148 पर 5.",
+   "priority": "high"
+  },
+  "16.4": {
+   "line": "Starc से Jadeja. फुल गेंद पैड्स पर. 1 रन. भारत 149 पर 5.",
+   "priority": "normal"
+  },
+  "16.5wd": {
+   "line": "Starc से Pandya. गुड लेंथ लेग के बाहर. वाइड. भारत 150 पर 5.",
+   "priority": "normal"
+  },
+  "16.5": {
+   "line": "Starc से Pandya. छोटी गेंद मिडल पर. 2 रन. भारत 152 पर 5.",
+   "priority": "normal"
+  },
+  "16.6": {
+   "line": "Starc से Pandya. यॉर्कर ऑफ स्टंप पर. 1 रन. भारत 153 पर 5.",
+   "priority": "normal"
+  },
+  "17.1": {
+   "line": "Cummins से Pandya. गुड लेंथ मिडल पर. 2 रन. भारत 155 पर 5.",
+   "priority": "normal"
+  },
+  "17.2": {
+   "line": "Cummins से Pandya. गुड लेंथ मिडल पर. कैच छूटा! Pandya बच गए. 2 रन. भारत 157 पर 5.",
+   "priority": "normal"
+  },
+  "17.3": {
+   "line": "Cummins से Pandya. छोटी गेंद ऑफ स्टंप पर. कोई रन नहीं. भारत 157 पर 5.",
+   "priority": "normal"
+  },
+  "17.4": {
+   "line": "Cummins से Pandya. गुड लेंथ मिडल पर. छक्का! भारत 163 पर 5.",
+   "priority": "high"
+  },
+  "17.5": {
+   "line": "Cummins से Pandya. यॉर्कर ऑफ स्टंप पर. 1 रन. भारत 164 पर 5.",
+   "priority": "normal"
+  },
+  "17.6": {
+   "line": "Cummins से Jadeja. फुल गेंद ऑफ स्टंप पर. 1 रन. भारत 165 पर 5.",
+   "priority": "normal"
+  },
+  "18.1": {
+   "line": "Hazlewood से Jadeja. छोटी गेंद मिडल पर. कैच! Jadeja आउट. भारत 165 पर 6.",
+   "priority": "high"
+  },
+  "18.2": {
+   "line": "Hazlewood से Patel. फुल गेंद पैड्स पर. 1 रन. भारत 166 पर 6.",
+   "priority": "normal"
+  },
+  "18.3": {
+   "line": "Hazlewood से Pandya. छोटी गेंद ऑफ के बाहर. चौका! Pandya का अर्धशतक! भारत 170 पर 6.",
+   "priority": "normal"
+  },
+  "18.4": {
+   "line": "Hazlewood से Pandya. गुड लेंथ मिडल पर. 2 रन. भारत 172 पर 6.",
+   "priority": "normal"
+  },
+  "18.5": {
+   "line": "Hazlewood से Pandya. फुल गेंद ऑफ स्टंप पर. 1 रन. भारत 173 पर 6.",
+   "priority": "normal"
+  },
+  "18.6": {
+   "line": "Hazlewood से Patel. गुड लेंथ ऑफ स्टंप पर. 2 रन. भारत 175 पर 6.",
+   "priority": "normal"
+  },
+  "19.1": {
+   "line": "Starc से Pandya. फुल गेंद ऑफ स्टंप पर. रन आउट! Patel आउट. भारत 176 पर 7.",
+   "priority": "high"
+  },
+  "19.2": {
+   "line": "Starc से Pandya. यॉर्कर मिडल पर. कोई रन नहीं. भारत 176 पर 7.",
+   "priority": "high"
+  },
+  "19.3": {
+   "line": "Starc से Pandya. फुल गेंद मिडल पर. छक्का! भारत 182 पर 7.",
+   "priority": "high"
+  },
+  "19.4": {
+   "line": "Starc से Pandya. गुड लेंथ ऑफ स्टंप पर. 1 रन. भारत 183 पर 7.",
+   "priority": "high"
+  },
+  "19.5": {
+   "line": "Starc से Yadav. फुल गेंद मिडल पर. 1 रन. भारत 184 पर 7.",
+   "priority": "high"
+  },
+  "19.6": {
+   "line": "Starc से Pandya. फुल गेंद ऑफ स्टंप पर. चौका! भारत 188 पर 7. मैच खत्म! भारत जीता.",
+   "priority": "high"
+  }
+ }
+}

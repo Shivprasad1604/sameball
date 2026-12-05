@@ -1,0 +1,159 @@
+{
+  "fans": [
+    {
+      "id": "raju",
+      "name": "Raju Live",
+      "avatarSeed": "raju",
+      "team": "IND",
+      "mode": "screen",
+      "platform": "tv",
+      "delay": 4,
+      "style": "hype",
+      "language": "hinglish",
+      "badge": "HOST"
+    },
+    {
+      "id": "priya",
+      "name": "Priya @ Wankhede",
+      "avatarSeed": "priya",
+      "team": "IND",
+      "mode": "stadium",
+      "platform": "stadium",
+      "delay": 0,
+      "style": "hype",
+      "language": "en"
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "avatarSeed": "arjun",
+      "team": "IND",
+      "mode": "ears",
+      "platform": "ears",
+      "delay": 2,
+      "style": "analyst",
+      "language": "en"
+    },
+    {
+      "id": "vikram",
+      "name": "Vikram Uncle",
+      "avatarSeed": "vikram",
+      "team": "IND",
+      "mode": "screen",
+      "platform": "tv",
+      "delay": 5,
+      "style": "uncle-ji",
+      "language": "hinglish"
+    },
+    {
+      "id": "tanvi",
+      "name": "Tanvi",
+      "avatarSeed": "tanvi",
+      "team": "IND",
+      "mode": "screen",
+      "platform": "tv",
+      "delay": 6,
+      "style": "hype",
+      "language": "hi"
+    },
+    {
+      "id": "sam",
+      "name": "Sam from Perth",
+      "avatarSeed": "sam",
+      "team": "AUS",
+      "mode": "screen",
+      "platform": "cable",
+      "delay": 8,
+      "style": "troll",
+      "language": "en"
+    },
+    {
+      "id": "rohan",
+      "name": "Rohan_Stats",
+      "avatarSeed": "rohan",
+      "team": "IND",
+      "mode": "screen",
+      "platform": "cable",
+      "delay": 9,
+      "style": "analyst",
+      "language": "en"
+    },
+    {
+      "id": "bunty",
+      "name": "Bunty Memes",
+      "avatarSeed": "bunty",
+      "team": "neutral",
+      "mode": "screen",
+      "platform": "streaming",
+      "delay": 25,
+      "style": "meme",
+      "language": "hinglish"
+    },
+    {
+      "id": "kabir",
+      "name": "Kabir",
+      "avatarSeed": "kabir",
+      "team": "IND",
+      "mode": "screen",
+      "platform": "streaming",
+      "delay": 25,
+      "style": "analyst",
+      "language": "en"
+    },
+    {
+      "id": "troll",
+      "name": "TrollKing99",
+      "avatarSeed": "troll",
+      "team": "neutral",
+      "mode": "screen",
+      "platform": "streaming",
+      "delay": 27,
+      "style": "troll",
+      "language": "hinglish"
+    },
+    {
+      "id": "meera",
+      "name": "Meera",
+      "avatarSeed": "meera",
+      "team": "IND",
+      "mode": "screen",
+      "platform": "streaming",
+      "delay": 40,
+      "style": "anxious",
+      "language": "en"
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe",
+      "avatarSeed": "zoe",
+      "team": "AUS",
+      "mode": "screen",
+      "platform": "streaming",
+      "delay": 40,
+      "style": "hype",
+      "language": "en"
+    },
+    {
+      "id": "sunita",
+      "name": "Sunita Aunty",
+      "avatarSeed": "sunita",
+      "team": "IND",
+      "mode": "screen",
+      "platform": "streaming",
+      "delay": 55,
+      "style": "aunty-ji",
+      "language": "hinglish"
+    },
+    {
+      "id": "dev",
+      "name": "Dev",
+      "avatarSeed": "dev",
+      "team": "IND",
+      "mode": "screen",
+      "platform": "streaming",
+      "delay": 55,
+      "style": "anxious",
+      "language": "en"
+    }
+  ]
+}

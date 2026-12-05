@@ -1,0 +1,1714 @@
+{
+  "note": "Ground truth for tests and eval only. Never used to release chat; loaded on demand by the Debug Drawer to score anchoring.",
+  "labels": [
+    {
+      "id": "m001",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m002",
+      "anchorBallId": "15.1",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m003",
+      "anchorBallId": "15.1",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m004",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m005",
+      "anchorBallId": "15.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m006",
+      "anchorBallId": "15.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m007",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "TRUE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m008",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "TRUE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m009",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m010",
+      "anchorBallId": "15.3",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m011",
+      "anchorBallId": "15.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m012",
+      "anchorBallId": "15.3",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m013",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m014",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": true
+    },
+    {
+      "id": "m015",
+      "anchorBallId": "15.4",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m016",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m017",
+      "anchorBallId": "15.4",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m018",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m019",
+      "anchorBallId": "15.4",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m020",
+      "anchorBallId": "15.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m021",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m022",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "TRUE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m023",
+      "anchorBallId": "15.6",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m024",
+      "anchorBallId": "15.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m025",
+      "anchorBallId": "15.6",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m026",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m027",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "FALSE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m028",
+      "anchorBallId": "16.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m029",
+      "anchorBallId": "16.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m030",
+      "anchorBallId": "16.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m031",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m032",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "FALSE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m033",
+      "anchorBallId": "16.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m034",
+      "anchorBallId": "16.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m035",
+      "anchorBallId": "16.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m036",
+      "anchorBallId": "16.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m037",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m038",
+      "anchorBallId": "16.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m039",
+      "anchorBallId": "16.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m040",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m041",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m042",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m043",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m044",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m045",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m046",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m047",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m048",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m049",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m050",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m051",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m052",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m053",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m054",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m055",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m056",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m057",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m058",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m059",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": true
+    },
+    {
+      "id": "m060",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m061",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m062",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m063",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m064",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m065",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m066",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m067",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m068",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m069",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m070",
+      "anchorBallId": "16.4",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m071",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m072",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m073",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m074",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "FALSE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m075",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m076",
+      "anchorBallId": "16.4",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m077",
+      "anchorBallId": "16.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m078",
+      "anchorBallId": "16.5wd",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m079",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m080",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m081",
+      "anchorBallId": "16.6",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m082",
+      "anchorBallId": "16.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m083",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "FALSE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m084",
+      "anchorBallId": "16.6",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m085",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "TRUE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m086",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m087",
+      "anchorBallId": "16.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m088",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m089",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m090",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m091",
+      "anchorBallId": "17.1",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m092",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m093",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "FALSE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m094",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m095",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m096",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m097",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m098",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m099",
+      "anchorBallId": "17.1",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m100",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m101",
+      "anchorBallId": "17.3",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m102",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m103",
+      "anchorBallId": "17.3",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m104",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m105",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m106",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m107",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m108",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m109",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m110",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "TRUE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m111",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m112",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m113",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m114",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m115",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m116",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m117",
+      "anchorBallId": "17.3",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m118",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m119",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m120",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m121",
+      "anchorBallId": "17.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m122",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m123",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m124",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m125",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "FALSE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m126",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m127",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m128",
+      "anchorBallId": "17.6",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m129",
+      "anchorBallId": "17.6",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m130",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": true
+    },
+    {
+      "id": "m131",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m132",
+      "anchorBallId": "17.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m133",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m134",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m135",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m136",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m137",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m138",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m139",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m140",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m141",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m142",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m143",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "FALSE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m144",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m145",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m146",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m147",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m148",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m149",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m150",
+      "anchorBallId": "18.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m151",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m152",
+      "anchorBallId": "17.2",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m153",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m154",
+      "anchorBallId": "18.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m155",
+      "anchorBallId": "17.4",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m156",
+      "anchorBallId": "18.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m157",
+      "anchorBallId": "18.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m158",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "MISLEADING"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m159",
+      "anchorBallId": "18.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m160",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m161",
+      "anchorBallId": "18.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m162",
+      "anchorBallId": "18.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m163",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": true
+    },
+    {
+      "id": "m164",
+      "anchorBallId": "18.4",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m165",
+      "anchorBallId": "18.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m166",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m167",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "TRUE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m168",
+      "anchorBallId": "18.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m169",
+      "anchorBallId": "18.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m170",
+      "anchorBallId": "18.4",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m171",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m172",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "UNVERIFIABLE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m173",
+      "anchorBallId": "18.6",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m174",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m175",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "UNVERIFIABLE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m176",
+      "anchorBallId": "18.6",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m177",
+      "anchorBallId": "18.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m178",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m179",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m180",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m181",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m182",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m183",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m184",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m185",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m186",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m187",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m188",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m189",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m190",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m191",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m192",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m193",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m194",
+      "anchorBallId": "19.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m195",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m196",
+      "anchorBallId": "19.1",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m197",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m198",
+      "anchorBallId": "19.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m199",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "FALSE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m200",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m201",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m202",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m203",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m204",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m205",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m206",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m207",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m208",
+      "anchorBallId": "19.2",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m209",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m210",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m211",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m212",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m213",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m214",
+      "anchorBallId": "19.4",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m215",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m216",
+      "anchorBallId": "19.3",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m217",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": {
+        "truth": "TRUE"
+      },
+      "toxic": false
+    },
+    {
+      "id": "m218",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m219",
+      "anchorBallId": "19.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m220",
+      "anchorBallId": "19.5",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m221",
+      "anchorBallId": "19.4",
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m222",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m223",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m224",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m225",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m226",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m227",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m228",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m229",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m230",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m231",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m232",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m233",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m234",
+      "anchorBallId": null,
+      "isSpoiler": false,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m235",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m236",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m237",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m238",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    },
+    {
+      "id": "m239",
+      "anchorBallId": "19.6",
+      "isSpoiler": true,
+      "claim": null,
+      "toxic": false
+    }
+  ]
+}

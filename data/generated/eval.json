@@ -1,0 +1,22 @@
+{
+ "createdAt": "2026-12-04T21:00:21.151Z",
+ "usage": "",
+ "rows": [
+  {
+   "name": "Fallback (rule-based)",
+   "n": 239,
+   "spoilerPrecision": 1,
+   "spoilerRecall": 0.96875,
+   "anchorAccuracy": 0.9772727272727273,
+   "claimDetectionRate": 1,
+   "claimFalsePositives": 0,
+   "toxicRecall": 1,
+   "missedSpoilers": [
+    "m052",
+    "m114",
+    "m149",
+    "m192"
+   ]
+  }
+ ]
+}

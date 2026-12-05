@@ -1,0 +1,132 @@
+{
+ "generatedBy": "fallback",
+ "model": null,
+ "createdAt": "2026-12-05T05:42:19.332Z",
+ "language": "en",
+ "lines": {
+  "15.1": {
+   "line": "Zampa to Kohli. Good length on middle. 1 run. India 140 for 4.",
+   "priority": "normal"
+  },
+  "15.2": {
+   "line": "Zampa to Pandya. Good length on off stump. No run. India 140 for 4.",
+   "priority": "normal"
+  },
+  "15.3": {
+   "line": "Zampa to Pandya. Short on off stump. 1 run. India 141 for 4.",
+   "priority": "normal"
+  },
+  "15.4": {
+   "line": "Zampa to Kohli. Full on middle. No run. India 141 for 4.",
+   "priority": "normal"
+  },
+  "15.5": {
+   "line": "Zampa to Kohli. Full on off stump. 2 runs. India 143 for 4.",
+   "priority": "normal"
+  },
+  "15.6": {
+   "line": "Zampa to Kohli. Good length on middle. 1 run. India 144 for 4.",
+   "priority": "normal"
+  },
+  "16.1": {
+   "line": "Starc to Kohli. Full on off stump. Four! India 148 for 4.",
+   "priority": "normal"
+  },
+  "16.2": {
+   "line": "Starc to Kohli. Good length on off stump. No run. India 148 for 4.",
+   "priority": "normal"
+  },
+  "16.3": {
+   "line": "Starc to Kohli. Full on middle. Struck on the pad. Out, L B W! Kohli has to go. Review: decision upheld. India 148 for 5.",
+   "priority": "high"
+  },
+  "16.4": {
+   "line": "Starc to Jadeja. Full on the pads. 1 run. India 149 for 5.",
+   "priority": "normal"
+  },
+  "16.5wd": {
+   "line": "Starc to Pandya. Good length down leg. Wide. India 150 for 5.",
+   "priority": "normal"
+  },
+  "16.5": {
+   "line": "Starc to Pandya. Short on middle. 2 runs. India 152 for 5.",
+   "priority": "normal"
+  },
+  "16.6": {
+   "line": "Starc to Pandya. Yorker on off stump. 1 run. India 153 for 5.",
+   "priority": "normal"
+  },
+  "17.1": {
+   "line": "Cummins to Pandya. Good length on middle. 2 runs. India 155 for 5.",
+   "priority": "normal"
+  },
+  "17.2": {
+   "line": "Cummins to Pandya. Good length on middle. Dropped! Pandya survives. 2 runs. India 157 for 5.",
+   "priority": "normal"
+  },
+  "17.3": {
+   "line": "Cummins to Pandya. Short on off stump. No run. India 157 for 5.",
+   "priority": "normal"
+  },
+  "17.4": {
+   "line": "Cummins to Pandya. Good length on middle. Six! Over the ropes. India 163 for 5.",
+   "priority": "high"
+  },
+  "17.5": {
+   "line": "Cummins to Pandya. Yorker on off stump. 1 run. India 164 for 5.",
+   "priority": "normal"
+  },
+  "17.6": {
+   "line": "Cummins to Jadeja. Full on off stump. 1 run. India 165 for 5.",
+   "priority": "normal"
+  },
+  "18.1": {
+   "line": "Hazlewood to Jadeja. Short on middle. Caught by Maxwell! Jadeja is out. India 165 for 6.",
+   "priority": "high"
+  },
+  "18.2": {
+   "line": "Hazlewood to Patel. Full on the pads. 1 run. India 166 for 6.",
+   "priority": "normal"
+  },
+  "18.3": {
+   "line": "Hazlewood to Pandya. Short wide of off. Four! Fifty for Pandya! India 170 for 6.",
+   "priority": "normal"
+  },
+  "18.4": {
+   "line": "Hazlewood to Pandya. Good length on middle. 2 runs. India 172 for 6.",
+   "priority": "normal"
+  },
+  "18.5": {
+   "line": "Hazlewood to Pandya. Full on off stump. 1 run. India 173 for 6.",
+   "priority": "normal"
+  },
+  "18.6": {
+   "line": "Hazlewood to Patel. Good length on off stump. 2 runs. India 175 for 6.",
+   "priority": "normal"
+  },
+  "19.1": {
+   "line": "Starc to Pandya. Full on off stump. Run out! Patel is gone. India 176 for 7.",
+   "priority": "high"
+  },
+  "19.2": {
+   "line": "Starc to Pandya. Yorker on middle. No run. India 176 for 7.",
+   "priority": "high"
+  },
+  "19.3": {
+   "line": "Starc to Pandya. Full on middle. Six! Over the ropes. India 182 for 7.",
+   "priority": "high"
+  },
+  "19.4": {
+   "line": "Starc to Pandya. Good length on off stump. 1 run. India 183 for 7.",
+   "priority": "high"
+  },
+  "19.5": {
+   "line": "Starc to Yadav. Full on middle. 1 run. India 184 for 7.",
+   "priority": "high"
+  },
+  "19.6": {
+   "line": "Starc to Pandya. Full on off stump. Four! India 188 for 7. India win by 3 wickets.",
+   "priority": "high"
+  }
+ }
+}
