@@ -70,6 +70,13 @@ export function DelayPill() {
   );
 }
 
+/** The mode pill cycles Screen → Stadium → Ears On → Screen. */
+const NEXT_MODE = {
+  screen: { href: "/stadium", name: "Stadium Mode" },
+  stadium: { href: "/ears", name: "Ears On" },
+  ears: { href: "/room", name: "the screen room" },
+} as const;
+
 export function Header({ compact = false }: { compact?: boolean }) {
   const mood = useGilliMood();
   const mode = useSettings((s) => s.mode);
@@ -84,11 +91,12 @@ export function Header({ compact = false }: { compact?: boolean }) {
         </Link>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">
           <Link
-            href={mode === "ears" ? "/room" : "/ears"}
-            aria-label={mode === "ears" ? "Switch to the screen room" : "Switch to Ears On"}
+            href={NEXT_MODE[mode].href}
+            aria-label={`Mode: ${modeLabel[mode]}. Switch to ${NEXT_MODE[mode].name}`}
+            title={`Switch to ${NEXT_MODE[mode].name}`}
           >
             <Pill tone="plain" className="cursor-pointer">
-              {modeLabel[mode]}
+              {modeLabel[mode]} ▸
             </Pill>
           </Link>
           <DelayPill />

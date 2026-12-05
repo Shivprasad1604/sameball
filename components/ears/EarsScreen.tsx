@@ -16,6 +16,7 @@ import { match } from "@/lib/data";
 import type { ViewerEvent } from "@/lib/store/viewer";
 import { earsLine, earsSource } from "@/lib/ears/lines";
 import type { EarsLang } from "@/lib/ears/template";
+import { HapticLegend, useHaptics } from "@/components/haptics/Haptics";
 
 interface Caption {
   key: number;
@@ -38,6 +39,7 @@ export function EarsScreen({ embedded = false }: { embedded?: boolean }) {
   const seq = useRef(0);
   const pending = useRef(0);
   const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+  useHaptics();
 
   // This page is the Ears On mode; start the match if it is not running yet.
   useEffect(() => {
@@ -209,6 +211,7 @@ export function EarsScreen({ embedded = false }: { embedded?: boolean }) {
             : "Lines built from the ball-by-ball data (template)."}
         </p>
       </section>
+      {!embedded && <HapticLegend />}
     </div>
   );
 }

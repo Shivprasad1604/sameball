@@ -57,6 +57,15 @@ A message about ball b is shown to a fan only when their screen reaches b (P ≥
   - The fast AI model judges the claim against the stats file.
   - Its explanation must pass the fact guard, and if it disagrees with the rule-based arithmetic check, the arithmetic wins.
   - The rule-based check is also the fallback.
+- **Stadium Mode** (`/stadium`) 🏟️
+  - For fans at the ground: delay 0, so they see every reaction instantly, and their own messages are held for everyone else.
+  - **DRS explainer:** the decision plus each ball-tracking step (pitched, impact, wickets, UltraEdge) from the data, with one plain-English line written by AI and checked by the fact guard. If the AI's line contradicts the data's verdict, the template line is used instead.
+  - **Look here** nudges for field changes and bowling changes.
+  - **Why has play stopped?** cards for reviews, timeouts and sightscreen delays, with a countdown to resume.
+  - Demo buttons jump to the field change, the DRS review and the strategic timeout.
+- **Haptics** 📳 (Stadium Mode and Ears On)
+  - The phone vibrates when a ball reaches your moment: one tap for runs, two for a four, three for a six, a long buzz for a wicket, short-long for a review, and a celebration for the result.
+  - It has an on/off switch and a legend with try-it buttons. It's silently skipped where vibration isn't supported (iPhone, most laptops).
 - **Debug Drawer** (press **D**)
   - Every AI call: model, speed, tokens, cache hits, fallback and the fact-guard result.
   - Timeline values and accuracy against the labelled chat.
@@ -103,7 +112,7 @@ To re-run: `npm run eval:ai` with a key in `.env.local`, or `EVAL_URL=https://yo
 
 ## Tech stack
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Zustand · Zod · Motion · Gemini / Claude APIs · Web Speech API · Vitest (115 unit tests) · Playwright (end-to-end) · Vercel
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Zustand · Zod · Motion · Gemini / Claude APIs · Web Speech API · Vibration API · Vitest (118 unit tests) · Playwright (end-to-end) · Vercel
 
 ## Run locally
 
@@ -136,10 +145,8 @@ Without a key the site works in fallback mode.
 
 These were designed but cut from this build:
 
-- **Stadium Mode:**
-  - DRS explainer cards, field-change notes and stoppage updates;
-  - offline support and a data saver.
-- **Visual Pulse:** large captions and vibration patterns for deaf and hard-of-hearing fans.
+- **Stadium Mode extras:** replay diagrams (pitch map and wagon wheel), live updates over SSE, offline support and a data saver.
+- **Visual Pulse:** large captions and screen flashes for deaf and hard-of-hearing fans (haptics are already in).
 - **Pause-type ad cards, a manual "AD" button and a Settings page.** The timeline engine already supports pause-type ads.
 - **For production:**
   - a real ball-by-ball data feed;
